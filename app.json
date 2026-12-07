@@ -13,6 +13,9 @@
       "supportsTablet": false,
       "config": {
         "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Wisper AR does not use your photos. Apple requires this notice because a built-in file component can read photos; the app never asks for or opens them."
       }
     },
     "web": {
