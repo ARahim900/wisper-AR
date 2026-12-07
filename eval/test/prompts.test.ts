@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
 import {
   buildPolishRequest,
   LANGUAGE_RULES,
   STYLES,
   type StyleId,
-} from "../../supabase/functions/_shared/prompts.ts";
-import { loadClips } from "../src/manifest.ts";
+} from "../../lib/prompts.ts";
+import { loadClips, loadDictated } from "../src/manifest.ts";
 
 test("the transcript is wrapped in tags and kept word for word", () => {
   const request = buildPolishRequest({ transcript: "blower 2 tripped at 6:40", style: "clean" });
@@ -75,4 +78,19 @@ test("the manifest holds 20 clips with unique ids and a script each", () => {
   assert.equal(new Set(clips.map((c) => c.id)).size, 20);
   assert.equal(clips.filter((c) => c.noisy).length, 2);
   for (const clip of clips) assert.ok(clip.script.length > 20, clip.id);
+});
+
+test("dictated text is read by clip number, blanks dropped, numbers padded", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "dictated-"));
+  const file = path.join(dir, "dictated.json");
+  writeFileSync(file, JSON.stringify({ "1": " hello ", "06": "مرحبا", "07": "  " }));
+  const dictated = loadDictated(file);
+  assert.equal(dictated.get("01"), "hello");
+  assert.equal(dictated.get("06"), "مرحبا");
+  assert.equal(dictated.has("07"), false);
+});
+
+test("the prompt tells the model how to treat English terms heard in Arabic mode", () => {
+  const request = buildPolishRequest({ transcript: "test", style: "clean" });
+  assert.ok(request.system.includes("one language at a time"));
 });

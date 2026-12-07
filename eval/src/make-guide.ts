@@ -1,39 +1,50 @@
-// Writes RECORDING-GUIDE.md from clips/manifest.json, so the guide and the
-// scoring always use the same text.  Run: npm run guide
+// Writes DICTATION-TEST.md from scripts/manifest.json, so the guide and
+// the scoring always use the same text.  Run: npm run guide
 
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { EVAL_DIR, loadClips } from "./manifest.ts";
 
-const GROUP_LABEL = { english: "English", arabic: "Arabic", mixed: "Mixed" } as const;
+const GROUP_LABEL = { english: "English keyboard", arabic: "Arabic keyboard", mixed: "Arabic keyboard" } as const;
 
 const lines: string[] = [
-  "# Recording guide: 20 test clips",
+  "# Dictation test: can your iPhone do this on its own?",
   "",
-  "These recordings decide which speech engine the app will use. They take about 20 minutes.",
+  "This test answers one question before any app is built: does your iPhone understand your Arabic and English **without an internet connection**? It takes about 20 minutes. Nothing is recorded; only the text is kept.",
   "",
-  "## How to record",
+  "## Set up (once)",
   "",
-  "1. Open **Voice Memos** on your iPhone.",
-  "2. Record one clip per script below. Speak as you normally would when dictating, at your normal speed. Do not read slowly or carefully.",
-  "3. Rename each recording to its clip number: `01`, `02` and so on up to `20`.",
-  "4. Clips 19 and 20 repeat earlier scripts. Record them somewhere noisy, such as a plant room or beside a running pump.",
-  "5. Send the 20 files by attaching them in this chat, or by adding them to the `eval/clips` folder of the repository.",
+  "1. **Settings > General > Keyboard > Keyboards**: add **Arabic** if it is not there.",
+  "2. **Settings > General > Keyboard**: switch on **Enable Dictation**.",
+  "3. Stay on Wi-Fi for five minutes so the phone can download the languages.",
+  "4. Switch on **Airplane Mode**. This is the point of the test: with no connection, any text that appears was produced on the phone.",
   "",
-  "## Two rules",
+  "## Dictate",
   "",
-  "- **If you would say it differently, say it your way**, then tell me the clip number and what you actually said. The scoring only works when the written text matches the spoken words.",
-  "- All figures and events below are invented for testing. Do not replace them with real site data.",
+  "1. Open **Notes** and start a new note.",
+  "2. For each clip below: type the clip number, choose the keyboard shown, tap the microphone and say the script at your normal speed.",
+  "3. **Do not correct anything.** Mistakes are what we are measuring.",
+  "4. Clips 19 and 20 repeat earlier scripts. Say them somewhere noisy, such as a plant room.",
+  "5. Switch Airplane Mode off, copy the whole note and paste it into the chat.",
+  "",
+  "Please also tell me your iPhone model and iOS version (**Settings > General > About**).",
+  "",
+  "## If something does not work",
+  "",
+  "- **The microphone is grey or nothing appears on the Arabic keyboard in Airplane Mode:** Arabic is not available on-device on your phone. Stop and tell me; that is a valid result and we decide the next step together.",
+  "- **You would say a line differently:** say it your way and tell me the clip number and what you said.",
+  "",
+  "All figures and events in the scripts are invented for testing.",
   "",
   "## Scripts",
 ];
 
 for (const clip of loadClips()) {
   lines.push("");
-  lines.push(`### Clip ${clip.id}: ${GROUP_LABEL[clip.group]}${clip.noisy ? ", record in a noisy place" : ""}`);
+  lines.push(`### Clip ${clip.id}: ${GROUP_LABEL[clip.group]}${clip.noisy ? ", in a noisy place" : ""}`);
   lines.push("");
   lines.push(clip.group === "english" ? clip.script : `<div dir="rtl">\n\n${clip.script}\n\n</div>`);
 }
 
-writeFileSync(path.join(EVAL_DIR, "RECORDING-GUIDE.md"), `${lines.join("\n")}\n`);
-console.log("Wrote RECORDING-GUIDE.md");
+writeFileSync(path.join(EVAL_DIR, "DICTATION-TEST.md"), `${lines.join("\n")}\n`);
+console.log("Wrote DICTATION-TEST.md");

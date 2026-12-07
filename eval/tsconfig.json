@@ -13,5 +13,5 @@
     "resolveJsonModule": true,
     "skipLibCheck": true
   },
-  "include": ["src", "test", "../supabase/functions/_shared"]
+  "include": ["src", "test", "../lib"]
 }

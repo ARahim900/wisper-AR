@@ -1,43 +1,54 @@
-# Recording guide: 20 test clips
+# Dictation test: can your iPhone do this on its own?
 
-These recordings decide which speech engine the app will use. They take about 20 minutes.
+This test answers one question before any app is built: does your iPhone understand your Arabic and English **without an internet connection**? It takes about 20 minutes. Nothing is recorded; only the text is kept.
 
-## How to record
+## Set up (once)
 
-1. Open **Voice Memos** on your iPhone.
-2. Record one clip per script below. Speak as you normally would when dictating, at your normal speed. Do not read slowly or carefully.
-3. Rename each recording to its clip number: `01`, `02` and so on up to `20`.
-4. Clips 19 and 20 repeat earlier scripts. Record them somewhere noisy, such as a plant room or beside a running pump.
-5. Send the 20 files by attaching them in this chat, or by adding them to the `eval/clips` folder of the repository.
+1. **Settings > General > Keyboard > Keyboards**: add **Arabic** if it is not there.
+2. **Settings > General > Keyboard**: switch on **Enable Dictation**.
+3. Stay on Wi-Fi for five minutes so the phone can download the languages.
+4. Switch on **Airplane Mode**. This is the point of the test: with no connection, any text that appears was produced on the phone.
 
-## Two rules
+## Dictate
 
-- **If you would say it differently, say it your way**, then tell me the clip number and what you actually said. The scoring only works when the written text matches the spoken words.
-- All figures and events below are invented for testing. Do not replace them with real site data.
+1. Open **Notes** and start a new note.
+2. For each clip below: type the clip number, choose the keyboard shown, tap the microphone and say the script at your normal speed.
+3. **Do not correct anything.** Mistakes are what we are measuring.
+4. Clips 19 and 20 repeat earlier scripts. Say them somewhere noisy, such as a plant room.
+5. Switch Airplane Mode off, copy the whole note and paste it into the chat.
+
+Please also tell me your iPhone model and iOS version (**Settings > General > About**).
+
+## If something does not work
+
+- **The microphone is grey or nothing appears on the Arabic keyboard in Airplane Mode:** Arabic is not available on-device on your phone. Stop and tell me; that is a valid result and we decide the next step together.
+- **You would say a line differently:** say it your way and tell me the clip number and what you said.
+
+All figures and events in the scripts are invented for testing.
 
 ## Scripts
 
-### Clip 01: English
+### Clip 01: English keyboard
 
 Good morning. Quick update on the sewage treatment plant. Um, blower number 2 tripped at 6:40 this morning. The standby blower is running and dissolved oxygen is back at 2.1 milligrams per litre. The contractor will be on site at 10 o'clock.
 
-### Clip 02: English
+### Clip 02: English keyboard
 
 The quotation for the annual maintenance contract is 18,450.750 Omani rials, excluding VAT. Last year we paid 16,900.000, so the increase is about 9.2 percent. Please ask them to justify it.
 
-### Clip 03: English
+### Clip 03: English keyboard
 
 Three actions from today's meeting. First, the contractor to submit the pump test report by Thursday. Second, we need a revised programme for the lifting station works. And third, uh, finance to confirm the budget code before we raise the purchase order.
 
-### Clip 04: English
+### Clip 04: English keyboard
 
 For the technical evaluation, bidder A scored 82 out of 100 and bidder B scored 74. Bidder A is stronger on methodology and local experience, but, you know, their delivery period is 16 weeks against 12 weeks for bidder B.
 
-### Clip 05: English
+### Clip 05: English keyboard
 
 Hi, I'm running about 15 minutes late. Can you start the site walk without me? I'll join you at the chiller plant.
 
-### Clip 06: Arabic
+### Clip 06: Arabic keyboard
 
 <div dir="rtl">
 
@@ -45,7 +56,7 @@ Hi, I'm running about 15 minutes late. Can you start the site walk without me? I
 
 </div>
 
-### Clip 07: Arabic
+### Clip 07: Arabic keyboard
 
 <div dir="rtl">
 
@@ -53,7 +64,7 @@ Hi, I'm running about 15 minutes late. Can you start the site walk without me? I
 
 </div>
 
-### Clip 08: Arabic
+### Clip 08: Arabic keyboard
 
 <div dir="rtl">
 
@@ -61,7 +72,7 @@ Hi, I'm running about 15 minutes late. Can you start the site walk without me? I
 
 </div>
 
-### Clip 09: Arabic
+### Clip 09: Arabic keyboard
 
 <div dir="rtl">
 
@@ -69,7 +80,7 @@ Hi, I'm running about 15 minutes late. Can you start the site walk without me? I
 
 </div>
 
-### Clip 10: Arabic
+### Clip 10: Arabic keyboard
 
 <div dir="rtl">
 
@@ -77,7 +88,7 @@ Hi, I'm running about 15 minutes late. Can you start the site walk without me? I
 
 </div>
 
-### Clip 11: Mixed
+### Clip 11: Arabic keyboard
 
 <div dir="rtl">
 
@@ -85,7 +96,7 @@ Hi, I'm running about 15 minutes late. Can you start the site walk without me? I
 
 </div>
 
-### Clip 12: Mixed
+### Clip 12: Arabic keyboard
 
 <div dir="rtl">
 
@@ -93,7 +104,7 @@ Hi, I'm running about 15 minutes late. Can you start the site walk without me? I
 
 </div>
 
-### Clip 13: Mixed
+### Clip 13: Arabic keyboard
 
 <div dir="rtl">
 
@@ -101,7 +112,7 @@ Hi, I'm running about 15 minutes late. Can you start the site walk without me? I
 
 </div>
 
-### Clip 14: Mixed
+### Clip 14: Arabic keyboard
 
 <div dir="rtl">
 
@@ -109,7 +120,7 @@ Please tell the team إن الـ shutdown مال الكهرباء بيكون ي�
 
 </div>
 
-### Clip 15: Mixed
+### Clip 15: Arabic keyboard
 
 <div dir="rtl">
 
@@ -117,7 +128,7 @@ Please tell the team إن الـ shutdown مال الكهرباء بيكون ي�
 
 </div>
 
-### Clip 16: Mixed
+### Clip 16: Arabic keyboard
 
 <div dir="rtl">
 
@@ -125,7 +136,7 @@ I reviewed the invoice، والمبلغ مش صحيح. هم كاتبين 7,325.5
 
 </div>
 
-### Clip 17: Mixed
+### Clip 17: Arabic keyboard
 
 <div dir="rtl">
 
@@ -133,7 +144,7 @@ I reviewed the invoice، والمبلغ مش صحيح. هم كاتبين 7,325.5
 
 </div>
 
-### Clip 18: Mixed
+### Clip 18: Arabic keyboard
 
 <div dir="rtl">
 
@@ -141,7 +152,7 @@ Regarding Building 4: نشكركم على سرعة الاستجابة، but the 
 
 </div>
 
-### Clip 19: Mixed, record in a noisy place
+### Clip 19: Arabic keyboard, in a noisy place
 
 <div dir="rtl">
 
@@ -149,6 +160,6 @@ Regarding Building 4: نشكركم على سرعة الاستجابة، but the 
 
 </div>
 
-### Clip 20: English, record in a noisy place
+### Clip 20: English keyboard, in a noisy place
 
 Three actions from today's meeting. First, the contractor to submit the pump test report by Thursday. Second, we need a revised programme for the lifting station works. And third, uh, finance to confirm the budget code before we raise the purchase order.

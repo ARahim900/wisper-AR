@@ -2,12 +2,12 @@
   "name": "voice-polish-eval",
   "private": true,
   "type": "module",
-  "description": "Phase 0: compare speech engines and polish models on your own recordings",
+  "description": "Phase 0: score on-device dictation and test the Claude polish step",
   "scripts": {
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "guide": "node src/make-guide.ts",
-    "eval:transcribe": "node src/transcribe-eval.ts",
+    "eval:score": "node src/score-text.ts",
     "eval:polish": "node src/polish-eval.ts"
   },
   "engines": {

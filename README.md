@@ -1,48 +1,45 @@
-# voice-polish
+# wisper-AR
 
-A personal iPhone app: speak in Arabic, English or both, get clean written text.
+A personal iPhone app: speak in Arabic or English, get clean written text.
 
-Working name only. The full plan is in `docs/PLAN.md`.
+- **Transcription** happens on the iPhone, using Apple's built-in speech recognition. Voice never leaves the phone and is never saved.
+- **Enhancement** is done by Claude, using your own API key, stored in the iPhone Keychain.
+- **Nothing is stored.** No history, no database, no server.
+
+The full plan is in `docs/PLAN.md`.
 
 ## Status
 
 | Phase | What | State |
 |---|---|---|
-| 0 | Choose the speech engine and polish model by test | Harness built; waiting for recordings and API keys |
-| 1 | Working app on the phone (Expo + Supabase) | Not started |
-| 2 | Styles, dictionary, history | Not started |
-| 3 | Live text while speaking | Optional |
-| 4 | Action Button, keyboard | Optional |
+| 0, Gate A | Does the iPhone understand Arabic and English on-device? | Waiting for the dictation test (`eval/DICTATION-TEST.md`) |
+| 0, Gate B | Can Claude repair the raw text without changing figures? | Tools built; needs Gate A text and a Claude API key |
+| 1 | Working app on the phone (Expo development build, TestFlight) | Not started; starts when both gates pass |
+| 2 | Styles, dictionary, right-to-left layout | Not started |
+| 3 | Action Button, keyboard | Optional |
 
-## Phase 0: how to run the tests
+## Phase 0 tools
 
 All commands run from the `eval` folder.
 
 ```bash
-npm install
+npm ci
 ```
 
 ```bash
 npm test
 ```
 
-Dry run, no keys or recordings needed:
+Score the text the iPhone produced (put it in `eval/dictated.json`, keyed by clip number):
 
 ```bash
-npm run eval:transcribe -- --mock
+npm run eval:score
 ```
 
-Real run. Put the recordings in `eval/clips` as `01.m4a` to `20.m4a`, set the keys
-you have (`OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `DEEPGRAM_API_KEY`), then:
+Test the Claude polish on that text (needs Anthropic credentials):
 
 ```bash
-npm run eval:transcribe
-```
-
-Polish test (needs Anthropic credentials):
-
-```bash
-npm run eval:polish
+npm run eval:polish -- --from=dictated
 ```
 
 Reports are written to `eval/results`.
@@ -51,10 +48,15 @@ Reports are written to `eval/results`.
 
 | Path | Purpose |
 |---|---|
-| `eval/RECORDING-GUIDE.md` | The 20 scripts to record |
-| `eval/clips/manifest.json` | The same scripts, as used for scoring |
-| `eval/src/config.ts` | Prices and models; fill in speech prices before reading cost columns |
-| `eval/src/engines.ts` | One adapter per speech engine |
-| `supabase/functions/_shared/prompts.ts` | The polish prompt, shared by the tests and the future app |
+| `lib/prompts.ts` | The polish prompt, shared by the tests and the app |
+| `eval/DICTATION-TEST.md` | The Gate A test: 20 scripts to dictate into Notes in Airplane Mode |
+| `eval/scripts/manifest.json` | The same scripts, as used for scoring |
+| `eval/src/score.ts`, `normalise.ts` | Word and character error rates, with Arabic spelling normalisation |
+| `eval/src/score-text.ts` | Gate A report |
+| `eval/src/polish-eval.ts` | Gate B report: speed, cost and figures kept |
+| `eval/src/config.ts` | Claude models and prices |
 
-Never put API keys in this repository.
+## Rules for this repository
+
+- Never commit API keys.
+- Never commit audio. The tests use text only.

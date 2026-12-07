@@ -4,4 +4,9 @@ node_modules/
 .expo/
 dist/
 *.log
-eval/results/*-mock.*
+
+# Audio must never be committed. The app and the tests work with text only.
+*.m4a
+*.mp3
+*.wav
+*.caf

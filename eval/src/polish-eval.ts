@@ -1,9 +1,9 @@
-// Phase 0, test 2: how fast and how safe is the AI polish?
+// Gate B: how fast and how safe is the AI polish?
 //
 //   npm run eval:polish
-//       polishes the written scripts (use before recordings exist)
-//   npm run eval:polish -- --from=transcription --engine=openai:gpt-transcribe
-//       polishes what a speech engine actually produced
+//       polishes the written scripts
+//   npm run eval:polish -- --from=dictated
+//       polishes what the iPhone actually heard (eval/dictated.json)
 //   npm run eval:polish -- --styles=clean,email --only=02,16 --models=claude-haiku-5-5
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -13,13 +13,20 @@ import {
   buildPolishRequest,
   STYLES,
   type StyleId,
-} from "../../supabase/functions/_shared/prompts.ts";
+} from "../../lib/prompts.ts";
 import {
   CLAUDE_USD_PER_MILLION_TOKENS,
   POLISH_MODELS,
   usdToOmr,
 } from "./config.ts";
-import { EVAL_DIR, listArg, loadClips, parseArgs, RESULTS_DIR } from "./manifest.ts";
+import {
+  EVAL_DIR,
+  listArg,
+  loadClips,
+  loadDictated,
+  parseArgs,
+  RESULTS_DIR,
+} from "./manifest.ts";
 import { checkNumbers, median, type NumberCheck } from "./score.ts";
 
 type Row = {
@@ -119,25 +126,21 @@ const dictionary = (
   JSON.parse(readFileSync(path.join(EVAL_DIR, "dictionary.json"), "utf8")) as { terms: string[] }
 ).terms;
 
-// Input text: the written scripts, or a speech engine's real output.
-const clips = loadClips().filter((c) => !c.noisy && (!onlyClips || onlyClips.includes(c.id)));
-const inputs = new Map<string, string>(clips.map((c) => [c.id, c.script]));
+// Input text: the written scripts, or what the iPhone actually heard.
+const clips = loadClips().filter((c) => !onlyClips || onlyClips.includes(c.id));
+let inputs = new Map<string, string>(
+  clips.filter((c) => !c.noisy).map((c) => [c.id, c.script]),
+);
 let source = "written scripts";
-if (args.from) {
-  if (!args.engine) {
-    console.error("--from needs --engine=<engine id> as well.");
-    process.exit(1);
-  }
-  const saved = JSON.parse(
-    readFileSync(path.join(RESULTS_DIR, `${args.from}.json`), "utf8"),
-  ) as { rows: { engine: string; clip: string; text: string | null }[] };
-  inputs.clear();
-  for (const r of saved.rows) {
-    if (r.engine === args.engine && r.text && (!onlyClips || onlyClips.includes(r.clip))) {
-      inputs.set(r.clip, r.text);
-    }
-  }
-  source = `${args.engine} output`;
+if (args.from === "dictated") {
+  const dictated = loadDictated();
+  inputs = new Map(
+    clips.filter((c) => dictated.has(c.id)).map((c) => [c.id, dictated.get(c.id)!]),
+  );
+  source = "text dictated on the iPhone";
+} else if (args.from) {
+  console.error('The only value for --from is "dictated".');
+  process.exit(1);
 }
 if (inputs.size === 0) {
   console.error("Nothing to polish.");

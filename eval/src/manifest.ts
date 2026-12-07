@@ -6,8 +6,8 @@ export const EVAL_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "..",
 );
-export const CLIPS_DIR = path.join(EVAL_DIR, "clips");
 export const RESULTS_DIR = path.join(EVAL_DIR, "results");
+export const DICTATED_FILE = path.join(EVAL_DIR, "dictated.json");
 
 export type Group = "english" | "arabic" | "mixed";
 
@@ -26,19 +26,9 @@ export type Clip = {
   script: string;
 };
 
-const AUDIO_TYPES: Record<string, string> = {
-  ".m4a": "audio/mp4",
-  ".mp4": "audio/mp4",
-  ".mp3": "audio/mpeg",
-  ".wav": "audio/wav",
-  ".ogg": "audio/ogg",
-  ".webm": "audio/webm",
-  ".flac": "audio/flac",
-};
-
 export function loadClips(): Clip[] {
   const raw = JSON.parse(
-    readFileSync(path.join(CLIPS_DIR, "manifest.json"), "utf8"),
+    readFileSync(path.join(EVAL_DIR, "scripts", "manifest.json"), "utf8"),
   ) as { clips: RawClip[] };
   const byId = new Map(raw.clips.map((c) => [c.id, c]));
   return raw.clips.map((c) => {
@@ -48,17 +38,21 @@ export function loadClips(): Clip[] {
   });
 }
 
-// Finds the recording for a clip, for example clips/07.m4a.
-export function findAudio(
-  clipId: string,
-): { filePath: string; fileName: string; mimeType: string } | null {
-  for (const [ext, mimeType] of Object.entries(AUDIO_TYPES)) {
-    const filePath = path.join(CLIPS_DIR, `${clipId}${ext}`);
-    if (existsSync(filePath)) {
-      return { filePath, fileName: `${clipId}${ext}`, mimeType };
+// The text the iPhone produced, keyed by clip number:
+//   { "01": "good morning quick update ...", "06": "..." }
+// Text only. No audio is ever stored.
+export function loadDictated(file: string = DICTATED_FILE): Map<string, string> {
+  if (!existsSync(file)) {
+    throw new Error(`No dictated text found at ${file}`);
+  }
+  const raw = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
+  const out = new Map<string, string>();
+  for (const [id, text] of Object.entries(raw)) {
+    if (typeof text === "string" && text.trim().length > 0) {
+      out.set(id.padStart(2, "0"), text.trim());
     }
   }
-  return null;
+  return out;
 }
 
 // Reads --name=value and --flag arguments from the command line.
