@@ -24,6 +24,7 @@ export async function polish(input: PolishInput): Promise<string> {
   });
   const response = await fetch(ENDPOINT, {
     method: "POST",
+    credentials: "omit",
     headers: {
       "x-api-key": input.apiKey,
       "anthropic-version": "2023-06-01",

@@ -6,6 +6,9 @@ import type { Diagnostics, SpeechHandlers, SpeechOptions, SpeechSession } from "
 
 const SAMPLE = "الـ STP اليوم فيه مشكلة في الـ blower رقم 2، والـ dissolved oxygen نزل إلى 0.8";
 
+// Nothing is recorded in the browser preview.
+export function removeLeftoverRecording(): void {}
+
 export async function askPermission(): Promise<boolean> {
   return true;
 }

@@ -12,13 +12,14 @@
 // the upload.
 
 import * as Haptics from "expo-haptics";
+import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { useEffect, useRef, useState } from "react";
 
 import type { StyleId } from "@lib/prompts";
 
 import { useSettings } from "@/hooks/use-settings";
 import { polish } from "@/services/polish";
-import { askPermission, canKeepAudio, startSpeech } from "@/services/speech";
+import { askPermission, canKeepAudio, removeLeftoverRecording, startSpeech } from "@/services/speech";
 import { discardAudio, transcribeAudio } from "@/services/transcribe";
 import type { SpeechResult, SpeechSession } from "@/services/types";
 import { readKey } from "@/services/vault";
@@ -61,6 +62,8 @@ const EMPTY: Dictation = {
   timings: NO_TIMINGS,
 };
 
+const KEEP_AWAKE_TAG = "dictation";
+
 const reason = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 function tap(kind: "press" | "success") {
@@ -80,12 +83,24 @@ export function useDictation() {
   const run = useRef(0);
   const startedAt = useRef(0);
   const stoppedAt = useRef<number | null>(null);
+  // Blocks a second tap while the first one is still starting up.
+  const starting = useRef(false);
 
   const change = (id: number, update: (current: Dictation) => Dictation) => {
     if (run.current === id) setState(update);
   };
 
   async function start() {
+    if (starting.current || session.current) return;
+    starting.current = true;
+    try {
+      await beginListening();
+    } finally {
+      starting.current = false;
+    }
+  }
+
+  async function beginListening() {
     work.current?.abort();
     const id = ++run.current;
     setState(EMPTY);
@@ -111,7 +126,7 @@ export function useDictation() {
         {
           onText: (liveText) => change(id, (current) => ({ ...current, liveText })),
           onLevel: (level) => change(id, (current) => ({ ...current, level })),
-          onEnd: (result) => void afterListening(id, result, elevenKey, style, missingKey),
+          onEnd: (result) => void afterListeningSafely(id, result, elevenKey, style, missingKey),
         },
       );
       tap("press");
@@ -127,6 +142,27 @@ export function useDictation() {
     stoppedAt.current = Date.now();
     session.current.stop();
     setState((current) => ({ ...current, phase: "transcribing", level: 0 }));
+  }
+
+  // Whatever goes wrong after listening, the screen must not stay stuck on
+  // "Writing it down".
+  async function afterListeningSafely(
+    id: number,
+    result: SpeechResult,
+    elevenKey: string | null,
+    style: StyleId,
+    missingKey: boolean,
+  ) {
+    try {
+      await afterListening(id, result, elevenKey, style, missingKey);
+    } catch (error) {
+      change(id, (current) => ({
+        ...current,
+        phase: current.transcript ? "done" : "idle",
+        level: 0,
+        notice: `Something went wrong. ${reason(error)}`,
+      }));
+    }
   }
 
   async function afterListening(
@@ -184,7 +220,12 @@ export function useDictation() {
   }
 
   async function runPolish(id: number, transcript: string, style: StyleId, since: number, controller: AbortController) {
-    const claudeKey = await readKey("claude");
+    let claudeKey: string | null = null;
+    try {
+      claudeKey = await readKey("claude");
+    } catch {
+      claudeKey = null;
+    }
     if (run.current !== id) return;
     if (!claudeKey) {
       change(id, (current) => ({
@@ -248,13 +289,26 @@ export function useDictation() {
     setState(EMPTY);
   }
 
-  useEffect(
-    () => () => {
+  // Keep the screen on while you dictate and while the text is prepared,
+  // so Auto-Lock cannot cut a long dictation short.
+  const awake = state.phase === "listening" || state.phase === "transcribing" || state.phase === "polishing";
+  useEffect(() => {
+    if (!awake) return;
+    activateKeepAwakeAsync(KEEP_AWAKE_TAG).catch(() => {});
+    return () => {
+      deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
+    };
+  }, [awake]);
+
+  useEffect(() => {
+    // A crash or forced quit during an earlier dictation can leave the
+    // temporary recording behind. Delete it when the app opens.
+    removeLeftoverRecording();
+    return () => {
       session.current?.cancel();
       work.current?.abort();
-    },
-    [],
-  );
+    };
+  }, []);
 
   return { state, start, stop, repolish, clear };
 }

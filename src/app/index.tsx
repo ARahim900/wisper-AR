@@ -44,7 +44,7 @@ function modeNote(mode: "accurate" | "private", hasElevenKey: boolean): string {
     return "Your voice stays on this iPhone. Mixed Arabic and English is less accurate. Only the text goes to Claude.";
   }
   if (!hasElevenKey) return "Accurate mode needs an ElevenLabs key. Add it in Settings.";
-  return "Best for mixed Arabic and English. Your voice goes to ElevenLabs to be written down. The app keeps nothing.";
+  return "Best for mixed Arabic and English. Your voice goes to ElevenLabs to be written down, then the recording is deleted.";
 }
 
 export default function DictateScreen() {
@@ -126,6 +126,7 @@ export default function DictateScreen() {
         <View style={styles.barRow}>
           <View style={styles.barSide}>
             {state.phase === "listening" ? <PillButton label="Discard" kind="text" onPress={clear} /> : null}
+            {busy ? <PillButton label="Cancel" kind="text" onPress={clear} /> : null}
           </View>
           <RecordButton
             mode={state.phase === "listening" ? "listening" : busy ? "busy" : "ready"}

@@ -87,8 +87,9 @@ export default function SettingsScreen() {
       <Card label="Privacy">
         <Text style={type.body}>The app keeps no recordings and no history.</Text>
         <Text style={type.caption}>
-          Accurate mode: your voice is held in a temporary file for a few seconds, sent to ElevenLabs, then deleted
-          from the iPhone. ElevenLabs handles it under its own policy.
+          Accurate mode: while you dictate, your voice is held in one temporary file. It is sent to ElevenLabs when you
+          stop, then deleted from the iPhone. If the app is closed mid-dictation, the file is deleted the next time it
+          opens. ElevenLabs handles the audio under its own policy.
         </Text>
         <Text style={type.caption}>Private mode: your voice never leaves the iPhone and no audio file is written.</Text>
         <Text style={type.caption}>
