@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "guide": "node src/make-guide.ts",
     "eval:score": "node src/score-text.ts",
-    "eval:polish": "node src/polish-eval.ts"
+    "eval:polish": "node src/polish-eval.ts",
+    "eval:cloud": "node src/cloud-eval.ts",
+    "eval:compare": "node src/compare-engines.ts"
   },
   "engines": {
     "node": ">=22.18"
