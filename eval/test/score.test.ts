@@ -72,3 +72,20 @@ test("median handles odd, even and empty lists", () => {
   assert.equal(median([4, 1, 3, 2]), 2.5);
   assert.equal(median([]), null);
 });
+
+test("number words count as figures in English and Arabic", () => {
+  assert.deepEqual(tokenise("blower number two"), ["blower", "number", "2"]);
+  assert.deepEqual(tokenise("المضخة رقم ثلاثة"), tokenise("المضخة رقم 3"));
+  assert.deepEqual(tokenise("بعد خمسة أيام"), tokenise("بعد 5 أيام"));
+  assert.equal(checkNumbers("pump 3 after 5 days", "pump three after five days").found, 2);
+});
+
+test("a decimal spoken with 'point' is one figure", () => {
+  assert.deepEqual(tokenise("Zero Point eight"), ["0.8"]);
+  assert.equal(checkNumbers("نزل إلى 0.8", "نزل إلى Zero Point eight").found, 1);
+});
+
+test("a figure broken into pieces is still missing", () => {
+  assert.deepEqual(checkNumbers("يقرأ 1410", "يقرأ 1000 واربع 110").missing, ["1410"]);
+  assert.deepEqual(checkNumbers("scored 82 out of 100", "scored a two out of hundred").missing, ["82"]);
+});
