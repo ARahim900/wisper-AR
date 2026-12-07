@@ -39,35 +39,7 @@ After each dictation the app shows three times, counted from your tap on stop: t
 
 ## Put it on your iPhone
 
-You need: a computer with Node.js 22 or newer, a free Expo account (expo.dev), and your Apple Developer account. EAS Build has a free tier with a monthly limit; check expo.dev/pricing.
-
-```bash
-git clone -b MBdash https://github.com/ARahim900/wisper-AR.git
-```
-
-```bash
-cd wisper-AR
-```
-
-```bash
-npm install
-```
-
-Link the project to your Expo account (asks you to sign in):
-
-```bash
-npx eas-cli@latest init
-```
-
-Build in the cloud and send to TestFlight (asks for your Apple sign-in and creates the signing files for you):
-
-```bash
-npx testflight
-```
-
-When the build is processed, open the TestFlight app on the iPhone and install Wisper AR. Then, in the app's Settings, paste your Claude key and your ElevenLabs key.
-
-The bundle identifier is `com.arahim900.wisperar` (`app.json`). Change it before the first build if you prefer another; it cannot be changed afterwards without creating a new app.
+Follow `docs/INSTALL.md`: about 20 minutes on a Mac, using Expo's cloud build and TestFlight. No Xcode needed. In short: clone, `npm install`, `npx eas-cli@latest init`, `npx testflight`, then install from the TestFlight app and paste both keys in the app's Settings.
 
 ## Develop
 
