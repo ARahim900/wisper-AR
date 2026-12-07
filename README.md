@@ -12,8 +12,8 @@ The full plan is in `docs/PLAN.md`.
 
 | Phase | What | State |
 |---|---|---|
-| 0, Gate A | Does the iPhone understand Arabic and English on-device? | Done 2026-12-07 (iPhone 17 Pro Max, iOS 27.3). English and Arabic are usable; mixed Arabic and English is not (63% word error rate). See `eval/results/dictation.md` |
-| 0, Gate A2 | Which engine handles mixed speech: Whisper on the phone or a cloud engine? | Tools built (`eval/src/whisper-eval.py`, `cloud-eval.ts`, `compare-engines.ts`); waiting for one test recording of clips 11 to 18 |
+| 0, Gate A | Does the iPhone understand Arabic and English on-device? | Done 2026-12-07 (iPhone 17 Pro Max, iOS 27.3). English and Arabic are usable; mixed Arabic and English is not (54% word error rate, 9 of 71 English words kept). See `eval/results/dictation.md` |
+| 0, Gate A2 | Which engine handles mixed speech: Whisper on the phone or a cloud engine? | Done 2026-12-07. ElevenLabs Scribe v3: 10% word error rate, every figure kept. Best Whisper setting: 30%, one figure lost. See `eval/results/mixed-engines.md`. Engine decision pending |
 | 0, Gate B | Can Claude repair the raw text without changing figures? | Tools built; needs Gate A text and a Claude API key |
 | 1 | Working app on the phone (Expo development build, TestFlight) | Not started; starts when both gates pass |
 | 2 | Styles, dictionary, right-to-left layout | Not started |
