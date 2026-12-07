@@ -23,7 +23,7 @@ Why two modes: the tests showed the iPhone alone gets 54% of words wrong on mixe
 | 0, Gate A2 | Which engine handles mixed speech? | Done 2026-12-07. ElevenLabs Scribe v3: 10% word error rate, every figure kept. Best Whisper setting: 30%. Decision: ElevenLabs by default, the iPhone alone as Private mode |
 | 0, Gate B | Can Claude repair the raw text without changing figures? | Tools built; not yet run. Needs a Claude API key |
 | 1 | Working app | **Built 2026-12-07, not yet run on an iPhone.** Checked here: types, lint, 36 logic tests, iPhone bundle compiles, browser preview, upload format accepted by ElevenLabs |
-| 1 | On your iPhone through TestFlight | Next: one command on the Mac (below). Native compile happens in that first cloud build |
+| 1 | On your iPhone through TestFlight | Done 2026-12-07: build 3 compiled in Expo's cloud and uploaded to TestFlight. Next: first dictation on the phone and the three timings |
 | 2 | Speed check on the phone | Next. The app shows its own timings |
 | 3 | Action Button, keyboard | Optional |
 

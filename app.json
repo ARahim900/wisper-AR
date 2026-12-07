@@ -41,6 +41,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "owner": "arpro900",
+    "extra": {
+      "eas": {
+        "projectId": "8d569901-8408-466b-9e56-5c9d808c9600"
+      }
     }
   }
 }
