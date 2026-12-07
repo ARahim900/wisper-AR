@@ -1,0 +1,107 @@
+{
+  "note": "Test scripts for Phase 0. All figures and events are made up for testing. If you say a line differently when recording, edit the script here so it matches what you actually said.",
+  "clips": [
+    {
+      "id": "01",
+      "group": "english",
+      "script": "Good morning. Quick update on the sewage treatment plant. Um, blower number 2 tripped at 6:40 this morning. The standby blower is running and dissolved oxygen is back at 2.1 milligrams per litre. The contractor will be on site at 10 o'clock."
+    },
+    {
+      "id": "02",
+      "group": "english",
+      "script": "The quotation for the annual maintenance contract is 18,450.750 Omani rials, excluding VAT. Last year we paid 16,900.000, so the increase is about 9.2 percent. Please ask them to justify it."
+    },
+    {
+      "id": "03",
+      "group": "english",
+      "script": "Three actions from today's meeting. First, the contractor to submit the pump test report by Thursday. Second, we need a revised programme for the lifting station works. And third, uh, finance to confirm the budget code before we raise the purchase order."
+    },
+    {
+      "id": "04",
+      "group": "english",
+      "script": "For the technical evaluation, bidder A scored 82 out of 100 and bidder B scored 74. Bidder A is stronger on methodology and local experience, but, you know, their delivery period is 16 weeks against 12 weeks for bidder B."
+    },
+    {
+      "id": "05",
+      "group": "english",
+      "script": "Hi, I'm running about 15 minutes late. Can you start the site walk without me? I'll join you at the chiller plant."
+    },
+    {
+      "id": "06",
+      "group": "arabic",
+      "script": "صباح الخير. أبغى أذكركم إن اجتماع الصيانة اليوم الساعة 11 في المكتب الرئيسي. لا تنسوا تجيبوا تقرير الأسبوع الماضي."
+    },
+    {
+      "id": "07",
+      "group": "arabic",
+      "script": "يعني المضخة رقم 3 في محطة الرفع واقفة من أمس. الفني قال إن المشكلة في المحرك ويحتاج قطعة غيار، والقطعة بتوصل بعد 5 أيام."
+    },
+    {
+      "id": "08",
+      "group": "arabic",
+      "script": "نود إفادتكم بأن أعمال الصيانة الدورية لشبكة مياه الري ستبدأ يوم الأحد القادم وتستمر لمدة 3 أيام. نرجو التعاون وتقليل استهلاك المياه خلال هذه الفترة."
+    },
+    {
+      "id": "09",
+      "group": "arabic",
+      "script": "استهلاك الماء هذا الشهر 42500 متر مكعب، والشهر الماضي كان 39800. الزيادة تقريباً 6.8 بالمئة."
+    },
+    {
+      "id": "10",
+      "group": "arabic",
+      "script": "تمام، أنا في الطريق. بوصل الموقع بعد 20 دقيقة إن شاء الله."
+    },
+    {
+      "id": "11",
+      "group": "mixed",
+      "script": "الـ STP اليوم فيه مشكلة في الـ blower رقم 2، والـ dissolved oxygen نزل إلى 0.8. كلمت الـ contractor وقال بيرسل الـ technician قبل الظهر."
+    },
+    {
+      "id": "12",
+      "group": "mixed",
+      "script": "أبغى الـ report مال الـ chiller plant قبل نهاية اليوم، وبالذات قراءات الـ BTU meters. لازم نتأكد إن الأرقام بالـ kilowatt hour thermal مش electrical."
+    },
+    {
+      "id": "13",
+      "group": "mixed",
+      "script": "الـ AMC مال المصاعد بينتهي في شهر 3. لازم نجهز الـ tender documents ونرسلها للـ procurement هذا الأسبوع."
+    },
+    {
+      "id": "14",
+      "group": "mixed",
+      "script": "Please tell the team إن الـ shutdown مال الكهرباء بيكون يوم الجمعة من الساعة 6 الصبح إلى الساعة 2 الظهر. Make sure all the generators are tested before that."
+    },
+    {
+      "id": "15",
+      "group": "mixed",
+      "script": "يعني الـ flow meter في الـ zone 3 يقرأ 1250 cubic metres، بس الـ bulk meter يقرأ 1410. الفرق 160، يعني في leak أو الـ meter يحتاج calibration."
+    },
+    {
+      "id": "16",
+      "group": "mixed",
+      "script": "I reviewed the invoice، والمبلغ مش صحيح. هم كاتبين 7,325.500 ريال، بس حسب الـ contract المفروض 6,980.250. رجاءً راجعوا الـ BOQ وردوا علي."
+    },
+    {
+      "id": "17",
+      "group": "mixed",
+      "script": "بكرة عندنا site visit مع الـ consultant الساعة 9. نبدأ من الـ pumping station وبعدين نروح الـ irrigation tanks. خلوا الـ as-built drawings جاهزة."
+    },
+    {
+      "id": "18",
+      "group": "mixed",
+      "script": "Regarding Building 4: نشكركم على سرعة الاستجابة، but the HVAC units are still not cooling properly. نحتاج visit ثاني هذا الأسبوع."
+    },
+    {
+      "id": "19",
+      "group": "mixed",
+      "noisy": true,
+      "sameScriptAs": "11"
+    },
+    {
+      "id": "20",
+      "group": "english",
+      "noisy": true,
+      "sameScriptAs": "03"
+    }
+  ]
+}
