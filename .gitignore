@@ -10,3 +10,21 @@ dist/
 *.mp3
 *.wav
 *.caf
+
+# Expo and native build output
+web-build/
+expo-env.d.ts
+/ios
+/android
+.kotlin/
+.metro-health-check*
+*.tsbuildinfo
+.DS_Store
+
+# Signing files must never be committed
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
