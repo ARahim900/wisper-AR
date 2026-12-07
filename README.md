@@ -12,7 +12,7 @@ The full plan is in `docs/PLAN.md`.
 
 | Phase | What | State |
 |---|---|---|
-| 0, Gate A | Does the iPhone understand Arabic and English on-device? | Waiting for the dictation test (`eval/DICTATION-TEST.md`) |
+| 0, Gate A | Does the iPhone understand Arabic and English on-device? | Quick check passed on 2026-12-07: Arabic dictation works in Airplane Mode (iOS 27.3). Full 20-clip test (`eval/DICTATION-TEST.md`) still to do |
 | 0, Gate B | Can Claude repair the raw text without changing figures? | Tools built; needs Gate A text and a Claude API key |
 | 1 | Working app on the phone (Expo development build, TestFlight) | Not started; starts when both gates pass |
 | 2 | Styles, dictionary, right-to-left layout | Not started |
