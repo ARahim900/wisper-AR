@@ -57,14 +57,36 @@ On-device is enforced, not assumed: if the phone cannot recognise on-device, the
 
 ### Phase 0: two gates (about 30 minutes of your time, no recordings)
 
-**Gate A: does your iPhone do Arabic on-device?**
-1. Settings > General > Keyboard: add the Arabic keyboard and switch on Dictation.
-2. Leave the phone on Wi-Fi for a few minutes so the language can download.
-3. Switch on Airplane Mode. This proves the recognition is on-device.
-4. Open Notes, choose the Arabic keyboard, tap the microphone and read clips 06 to 18 from `eval/RECORDING-GUIDE.md`. Use the English keyboard for clips 01 to 05.
-5. Paste the text into this chat, with the clip numbers.
+**Gate A: does your iPhone do Arabic on-device? (current step, iOS 27.3)**
 
-If Arabic dictation does not work in Airplane Mode, on-device Arabic is not available on your phone and we stop to decide (section 8).
+You do not install anything. The test uses the iPhone's built-in keyboard microphone and the Notes app.
+
+*Two-minute check first (saves you the full test if it fails):*
+1. Settings > General > Keyboard > Keyboards: add **Arabic** if it is not listed.
+2. Settings > General > Keyboard: switch on **Enable Dictation**. Under Dictation Languages, make sure Arabic and English are ticked.
+3. Stay on Wi-Fi for five minutes so the languages can download.
+4. Switch on **Airplane Mode**.
+5. Open Notes, choose the Arabic keyboard, tap the microphone and say one Arabic sentence.
+   - Text appears: Arabic works on-device. Carry on with the full test.
+   - Microphone is grey or nothing appears: stop and tell me. That is a valid result and we decide the next step (section 8).
+
+*Full test (about 20 minutes):*
+6. Open the guide on your phone: `eval/DICTATION-TEST.md` in the `wisper-ar` repository on GitHub (branch `MBdash`).
+7. Still in Airplane Mode, in one note: type each clip number, choose the keyboard the guide names, dictate the script. Do not correct anything.
+8. Clips 19 and 20: say them somewhere noisy, such as a plant room.
+9. Switch Airplane Mode off, copy the whole note and paste it into this chat.
+10. Tell me your iPhone model (Settings > General > About).
+
+*Notes specific to iOS 27 (from a web check on 2026-12-07, not from Apple's own pages):*
+- iOS 27 added an "advanced" AI dictation for English on some models (reported: iPhone 17 Pro, 17 Pro Max, iPhone Air), off by default. If you see that option, leave it **off** for this test and tell me whether your phone has it. I cannot yet confirm an app is able to use it, so the test should measure the standard recogniser.
+- Arabic is not among the Apple Intelligence languages, so Arabic uses the standard recogniser in any case.
+- Reports say iOS 27.3 was still in beta in early December. A beta is fine for this test, but results can change when the final version arrives.
+- I have not verified the Settings menu names on iOS 27.3. If a name differs, search "Dictation" in Settings.
+
+*What I do when your text arrives:*
+- Save it as `eval/dictated.json` and run `npm run eval:score` in `eval` (existing tool, `eval/src/score-text.ts`). Report word error rate and figures kept for English, Arabic, mixed and noisy clips.
+- Add the iOS 27 notes above to the guide (`eval/src/make-guide.ts`, then `npm run guide`), commit and push to `MBdash`.
+- Then ask for your Claude API key through the secure form and run Gate B.
 
 **Gate B: can Claude repair it?**
 - I score your pasted text against the scripts with the scorer already built (`eval/src/score.ts`).
