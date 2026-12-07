@@ -8,6 +8,23 @@ Your effort is about 20 minutes, plus waiting for the cloud build and Apple's pr
 
 Before step 8: the bundle identifier is `com.arahim900.wisperar` (in `app.json`). Change it now if you want a different one; after the first build it is fixed.
 
+## The quick way: one command (recommended)
+
+1. On the Mac, open **Terminal** (press Command + Space, type `Terminal`, press Return).
+2. Paste this line and press Return:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/ARahim900/wisper-AR/MBdash/scripts/install-on-iphone.sh)
+```
+
+3. Answer its questions. It stops only for your Expo sign-in, your Apple ID, Apple's six-digit code, and a few "Yes" answers; it prints a table of the answers before it asks.
+4. Keep the Terminal window open until it says the build was sent to TestFlight (usually 15 to 30 minutes).
+5. Then do **Part E** and **Part F** below.
+
+The script checks Node.js (downloads a private copy if needed, no admin password), checks Git (opens Apple's installer if needed; then paste the line again), downloads the code into `Documents/wisper-AR`, signs you in to Expo, and runs the build. It is safe to run again. If it stops, copy the red text into the Claude chat.
+
+The manual steps below (Parts A to D) do the same thing by hand. Use them only if the one command does not work.
+
 ### Part A: prepare the Mac (5 minutes, once)
 
 1. Open **Terminal** (press Cmd + Space, type `Terminal`, press Return).
@@ -121,6 +138,8 @@ npx testflight
 | Expo says the free build limit is reached | Wait for the monthly reset; a paid plan is optional, not required |
 
 ## Later builds
+
+Paste the same one-command line again. Or by hand:
 
 After a code change, pull it and run the build again. No Apple prompts this time, because the signing files are already stored.
 

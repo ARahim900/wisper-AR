@@ -11,7 +11,7 @@ A personal iPhone app: speak in Arabic, English or both in one sentence, and get
 | 3. Polish | Claude tidies the text in the style you chose. Text only, streamed so the first words show at once | Claude API, your own key |
 | 4. Use | Copy or share. Tap another style to polish the same text again | iPhone |
 
-**Nothing is stored.** No history, no database, no server. In Accurate mode the audio sits in a temporary file for a few seconds and is deleted straight after the upload. Your two API keys live in the iPhone Keychain.
+**Nothing is stored.** No history, no database, no server. In Accurate mode the audio sits in one temporary file while you dictate and is deleted straight after the upload (or at the next launch if the app was closed mid-dictation). Your two API keys live in the iPhone Keychain.
 
 Why two modes: the tests showed the iPhone alone gets 54% of words wrong on mixed sentences, against 10% for ElevenLabs (`eval/results/mixed-engines.md`). Private mode stays for single-language or confidential dictation.
 
@@ -23,7 +23,7 @@ Why two modes: the tests showed the iPhone alone gets 54% of words wrong on mixe
 | 0, Gate A2 | Which engine handles mixed speech? | Done 2026-12-07. ElevenLabs Scribe v3: 10% word error rate, every figure kept. Best Whisper setting: 30%. Decision: ElevenLabs by default, the iPhone alone as Private mode |
 | 0, Gate B | Can Claude repair the raw text without changing figures? | Tools built; not yet run. Needs a Claude API key |
 | 1 | Working app | **Built 2026-12-07, not yet run on an iPhone.** Checked here: types, lint, 36 logic tests, iPhone bundle compiles, browser preview, upload format accepted by ElevenLabs |
-| 1 | On your iPhone through TestFlight | Next. Steps below |
+| 1 | On your iPhone through TestFlight | Next: one command on the Mac (below). Native compile happens in that first cloud build |
 | 2 | Speed check on the phone | Next. The app shows its own timings |
 | 3 | Action Button, keyboard | Optional |
 
@@ -39,7 +39,13 @@ After each dictation the app shows three times, counted from your tap on stop: t
 
 ## Put it on your iPhone
 
-Follow `docs/INSTALL.md`: about 20 minutes on a Mac, using Expo's cloud build and TestFlight. No Xcode needed. In short: clone, `npm install`, `npx eas-cli@latest init`, `npx testflight`, then install from the TestFlight app and paste both keys in the app's Settings.
+On a Mac, open Terminal and paste:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/ARahim900/wisper-AR/MBdash/scripts/install-on-iphone.sh)
+```
+
+It builds the app in Expo's cloud and sends it to TestFlight; no Xcode needed. Then install from the TestFlight app and paste both keys in the app's Settings. Full guide and manual fallback: `docs/INSTALL.md`.
 
 ## Develop
 
