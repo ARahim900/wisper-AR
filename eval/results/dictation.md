@@ -1,16 +1,18 @@
 # On-device dictation: how well did the iPhone hear it?
 
-Run: 2026-12-07T03:40:27.343Z
+Run: 2026-12-07T04:17:23.949Z
 
 Word error rate: 0% is perfect; 10% means about one word in ten is wrong. Character error rate is kinder to near-miss spellings. These figures describe the raw text, before Claude repairs it. Read the side-by-side texts before drawing conclusions.
 
 | Group | Clips | Word error rate | Character error rate | Figures kept |
 |---|---|---|---|---|
-| All | 20 | 34.2% | 25.0% | 32 of 39 |
+| All | 20 | 30.6% | 20.7% | 32 of 39 |
 | English | 5 | 10.2% | 3.3% | 11 of 15 |
 | Arabic | 5 | 11.2% | 4.1% | 8 of 8 |
-| Mixed | 8 | 63.3% | 52.5% | 11 of 13 |
+| Mixed | 8 | 54.3% | 41.6% | 11 of 13 |
 | Noisy place | 2 | 35.5% | 21.9% | 2 of 3 |
+
+Clips 14, 16, 18 are scored in the word order they were read aloud (see scripts/as-spoken.json).
 
 ## Side by side
 
@@ -81,9 +83,9 @@ Word error rate: 0% is perfect; 10% means about one word in ten is wrong. Charac
 - **Script:** الـ AMC مال المصاعد بينتهي في شهر 3. لازم نجهز الـ tender documents ونرسلها للـ procurement هذا الأسبوع.
 - **iPhone:** ال سي مال مصاعد بينتهي شهر ثلاثة لازم تجهز تندر دنت ون رسلها لل Perform نت علشان هذا الأسبوع
 
-### Clip 14 (mixed): word error rate 67.9%
+### Clip 14 (mixed): word error rate 71.4%
 
-- **Script:** Please tell the team إن الـ shutdown مال الكهرباء بيكون يوم الجمعة من الساعة 6 الصبح إلى الساعة 2 الظهر. Make sure all the generators are tested before that.
+- **Script:** Make sure all the generators are tested before that. مال الكهرباء بيكون يوم الجمعة من الساعة 6 الصبح إلى الساعة 2 الظهر. shutdown إن الـ Please tell the team
 - **iPhone:** ميك يور Greater Artist مال الكهرباء بيكون يوم الجمعة من 6:00 الصبح إلى 2:00 الظهر Please t me Tenth The Team Inn Shut Down
 
 ### Clip 15 (mixed): word error rate 62.5%
@@ -92,9 +94,9 @@ Word error rate: 0% is perfect; 10% means about one word in ten is wrong. Charac
 - **iPhone:** يعني الفتر فيزون ثلاثة يقرأ 1250 Cici متر بس Balk متر يقرأ 1000 واربع 110 الفرق 160 يعني في لي والتر يحتاج كالبريشن
 - **Missing figures:** 1410
 
-### Clip 16 (mixed): word error rate 66.7%
+### Clip 16 (mixed): word error rate 33.3%
 
-- **Script:** I reviewed the invoice، والمبلغ مش صحيح. هم كاتبين 7,325.500 ريال، بس حسب الـ contract المفروض 6,980.250. رجاءً راجعوا الـ BOQ وردوا علي.
+- **Script:** وردوا علي BOQ المفروض 6,980.250. رجاءً راجعوا الـ contract والمبلغ مش صحيح. هم كاتبين 7,325.500 ريال، بس حسب الـ I reviewed the invoice
 - **iPhone:** وردوا علي 86.25 رجاء راجعوا ال Contract والمبلغ مش صحيح هم كاتبين 7325.5 ريال بس حسب Ivy
 - **Missing figures:** 6980.25
 
@@ -103,9 +105,9 @@ Word error rate: 0% is perfect; 10% means about one word in ten is wrong. Charac
 - **Script:** بكرة عندنا site visit مع الـ consultant الساعة 9. نبدأ من الـ pumping station وبعدين نروح الـ irrigation tanks. خلوا الـ as-built drawings جاهزة.
 - **iPhone:** بكرة عندنا Sid فزت مع الكون Sult 9:00 نبدأ من ال Pump Station وبعدين نروح ال action Tank خلوا Apt Doing جاهزة
 
-### Clip 18 (mixed): word error rate 100.0%
+### Clip 18 (mixed): word error rate 57.1%
 
-- **Script:** Regarding Building 4: نشكركم على سرعة الاستجابة، but the HVAC units are still not cooling properly. نحتاج visit ثاني هذا الأسبوع.
+- **Script:** ثاني هذا الأسبوع visit نحتاج but the HVAC units are still not cooling properly. نشكركم على سرعة الاستجابة Regarding Building 4
 - **iPhone:** ثاني هذا الأسبوع فزت نحتاج باي Ustul Not Pro Fly نشكركم على سرعة الاستجابة Reading The Bing Four
 
 ### Clip 19 (mixed, noisy): word error rate 52.4%

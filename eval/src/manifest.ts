@@ -38,6 +38,24 @@ export function loadClips(): Clip[] {
   });
 }
 
+// The clips as they were actually read aloud. Three mixed scripts were
+// displayed, and so read, in a different word order (see
+// scripts/as-spoken.json). Scoring uses this; the guide uses loadClips.
+export function loadSpokenClips(): (Clip & { reordered: boolean })[] {
+  const spoken = (
+    JSON.parse(readFileSync(path.join(EVAL_DIR, "scripts", "as-spoken.json"), "utf8")) as {
+      clips: Record<string, string>;
+    }
+  ).clips;
+  const byId = new Map(loadClips().map((c) => [c.id, c]));
+  return [...byId.values()].map((c) => {
+    // Clip 19 repeats clip 11, so it follows clip 11's spoken order too.
+    const source = [...byId.values()].find((o) => o.script === c.script && spoken[o.id]);
+    const script = spoken[c.id] ?? (source ? spoken[source.id] : undefined);
+    return script ? { ...c, script, reordered: true } : { ...c, reordered: false };
+  });
+}
+
 // The text the iPhone produced, keyed by clip number:
 //   { "01": "good morning quick update ...", "06": "..." }
 // Text only. No audio is ever stored.

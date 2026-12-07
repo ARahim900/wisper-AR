@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   DICTATED_FILE,
-  loadClips,
+  loadSpokenClips,
   loadDictated,
   parseArgs,
   RESULTS_DIR,
@@ -27,7 +27,7 @@ function pct(value: number | null): string {
 const args = parseArgs(process.argv.slice(2));
 const input = args.input ? path.resolve(args.input) : DICTATED_FILE;
 const dictated = loadDictated(input);
-const clips = loadClips();
+const clips = loadSpokenClips();
 
 const rows: Row[] = [];
 for (const clip of clips) {
@@ -67,6 +67,8 @@ const lines: string[] = [
 if (missing.length > 0) {
   lines.push("", `Not dictated yet: ${missing.join(", ")}`);
 }
+const reordered = clips.filter((c) => c.reordered).map((c) => c.id);
+lines.push("", `Clips ${reordered.join(", ")} are scored in the word order they were read aloud (see scripts/as-spoken.json).`);
 if (unknown.length > 0) {
   lines.push("", `Ignored, not a clip number: ${unknown.join(", ")}`);
 }

@@ -14,7 +14,7 @@
 
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { DICTATED_FILE, loadClips, loadDictated, parseArgs, RESULTS_DIR, type Clip } from "./manifest.ts";
+import { DICTATED_FILE, loadDictated, loadSpokenClips, parseArgs, RESULTS_DIR, type Clip } from "./manifest.ts";
 import { tokenise } from "./normalise.ts";
 import { mean, score, type Score } from "./score.ts";
 
@@ -60,7 +60,7 @@ function build(name: string, texts: Map<string, string>, clips: Clip[]): Engine 
 
 const args = parseArgs(process.argv.slice(2));
 const dir = path.resolve(args.dir ?? path.join(RESULTS_DIR, "transcripts"));
-const clips = loadClips().filter((c) => c.group === "mixed" && !c.noisy);
+const clips = loadSpokenClips().filter((c) => c.group === "mixed" && !c.noisy);
 
 const engines: Engine[] = [];
 const apple = build("apple-on-device", loadDictated(DICTATED_FILE), clips);
@@ -89,6 +89,8 @@ const lines: string[] = [
   "",
   `Clips ${clips[0]!.id} to ${clips.at(-1)!.id}: Arabic sentences with English terms inside them. Word error rate: 0% is perfect. "English words kept" counts the English words of the script that the engine wrote in English. These figures describe raw text, before Claude repairs it. Read the side-by-side texts before drawing conclusions.`,
   "",
+  `Clips ${clips.filter((c) => c.reordered).map((c) => c.id).join(", ")} are scored in the word order they were read aloud (see scripts/as-spoken.json).`,
+  "",
   "| Engine | Clips | Word error rate | Character error rate | Figures kept | English words kept |",
   "|---|---|---|---|---|---|",
 ];
@@ -97,7 +99,7 @@ for (const e of engines) {
     `| ${e.name} | ${e.whole ? "one recording" : e.rows.length} | ${pct(mean(e.rows.map((r) => r.score.wer)))} | ${pct(mean(e.rows.map((r) => r.score.cer)))} | ${total(e, (r) => r.score.numbers)} | ${total(e, (r) => r.english)} |`,
   );
   console.log(
-    `${e.name.padEnd(18)} WER ${pct(mean(e.rows.map((r) => r.score.wer))).padStart(6)}  figures ${total(e, (r) => r.score.numbers)}  English words ${total(e, (r) => r.english)}`,
+    `${e.name.padEnd(25)} WER ${pct(mean(e.rows.map((r) => r.score.wer))).padStart(6)}  figures ${total(e, (r) => r.score.numbers)}  English words ${total(e, (r) => r.english)}`,
   );
 }
 

@@ -18,6 +18,7 @@ Only text is written: one JSON file per setting, in the same shape as
 dictated.json.
 
   python whisper-eval.py --audio=DIR --out=DIR --dictionary=../dictionary.json
+  python whisper-eval.py ... --model=large-v3     (the larger, slower model)
 
 Needs the faster-whisper package (pip install faster-whisper).
 """
@@ -59,6 +60,7 @@ def main() -> None:
     parser.add_argument("--audio", required=True, type=pathlib.Path)
     parser.add_argument("--out", required=True, type=pathlib.Path)
     parser.add_argument("--dictionary", required=True, type=pathlib.Path)
+    parser.add_argument("--model", default="turbo", help="turbo (default) or large-v3")
     args = parser.parse_args()
 
     files = sorted(p for p in args.audio.iterdir() if p.suffix.lower() == ".wav")
@@ -67,7 +69,8 @@ def main() -> None:
     audio_by_file = {p: load_wav(p) for p in files}
 
     hint = hint_text(args.dictionary)
-    model = WhisperModel("turbo", device="cpu", compute_type="int8")
+    model = WhisperModel(args.model, device="cpu", compute_type="int8")
+    prefix = "whisper" if args.model == "turbo" else f"whisper-{args.model}"
     args.out.mkdir(parents=True, exist_ok=True)
 
     for name, language, use_hint in SETTINGS:
@@ -84,7 +87,7 @@ def main() -> None:
             text = " ".join(segment.text.strip() for segment in segments).strip()
             texts[audio.stem] = text
             print(f"{name:16} {audio.stem:4} language={info.language} {time.time() - started:5.1f}s  {text[:70]}")
-        target = args.out / f"{name}.json"
+        target = args.out / f"{name.replace('whisper', prefix, 1)}.json"
         target.write_text(json.dumps(texts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote {target}")
 

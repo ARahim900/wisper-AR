@@ -1,0 +1,8 @@
+{
+  "note": "The test guide displayed these three mixed scripts in a different visual order (right-to-left text that begins with English), and they were read aloud in that order. Same words as the script, in the order actually spoken. Scoring uses these so that no engine is penalised for the guide's layout.",
+  "clips": {
+    "14": "Make sure all the generators are tested before that. مال الكهرباء بيكون يوم الجمعة من الساعة 6 الصبح إلى الساعة 2 الظهر. shutdown إن الـ Please tell the team",
+    "16": "وردوا علي BOQ المفروض 6,980.250. رجاءً راجعوا الـ contract والمبلغ مش صحيح. هم كاتبين 7,325.500 ريال، بس حسب الـ I reviewed the invoice",
+    "18": "ثاني هذا الأسبوع visit نحتاج but the HVAC units are still not cooling properly. نشكركم على سرعة الاستجابة Regarding Building 4"
+  }
+}
