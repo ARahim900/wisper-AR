@@ -2,7 +2,7 @@
 // of terms, what this iPhone can do, and what leaves the phone.
 
 import { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 
 import { Card } from "@/components/card";
 import { PillButton } from "@/components/pill-button";
@@ -55,6 +55,30 @@ export default function SettingsScreen() {
         <Text style={type.caption}>
           The words you see while speaking come from the iPhone, which listens in one language at a time. Choose the
           one you mostly speak. In Accurate mode the final text comes from ElevenLabs and handles both.
+        </Text>
+      </Card>
+
+      <Card label="Use from any app">
+        <View style={styles.switchRow}>
+          <Text style={[type.body, styles.switchLabel]}>Copy the text when it is ready</Text>
+          <Switch
+            value={preferences.autoCopy}
+            onValueChange={(autoCopy) => update({ autoCopy })}
+            trackColor={{ true: colors.action, false: colors.edge }}
+          />
+        </View>
+        <Text style={type.caption}>Set up the Action Button once, then dictate from WhatsApp or any app:</Text>
+        <Text style={type.caption}>
+          1. Open the Shortcuts app, tap +, add the action Open URLs, type wisperar://dictate, and name the shortcut
+          Wisper.
+        </Text>
+        <Text style={type.caption}>2. Open Settings, Action Button, choose Shortcut, then Wisper.</Text>
+        <Text style={type.caption}>
+          3. In any app, press the Action Button, speak, tap stop. The text is copied: tap ◀ at the top left to go
+          back, then paste.
+        </Text>
+        <Text style={type.caption}>
+          No Action Button? Use Back Tap instead: Settings, Accessibility, Touch, Back Tap, Double Tap, Wisper.
         </Text>
       </Card>
 
@@ -150,6 +174,8 @@ function installed(diagnostics: Diagnostics | null, language: "arabic" | "englis
 }
 
 const styles = StyleSheet.create({
+  switchRow: { flexDirection: "row", alignItems: "center", gap: space.sm },
+  switchLabel: { flex: 1 },
   content: { padding: space.md, gap: space.md, paddingBottom: space.xxl },
   field: {
     ...type.body,

@@ -11,6 +11,8 @@ import { readKey, removeKey, saveKey } from "@/services/vault";
 
 type Settings = {
   preferences: Preferences;
+  // False until the saved choices have been read from the iPhone.
+  ready: boolean;
   update: (changes: Partial<Preferences>) => void;
   hasKey: Record<KeyName, boolean>;
   setKey: (name: KeyName, value: string) => Promise<void>;
@@ -21,10 +23,14 @@ const SettingsContext = createContext<Settings | null>(null);
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState<Preferences>(DEFAULT_PREFERENCES);
+  const [ready, setReady] = useState(false);
   const [hasKey, setHasKey] = useState<Record<KeyName, boolean>>({ claude: false, elevenlabs: false });
 
   useEffect(() => {
-    loadPreferences().then(setPreferences);
+    loadPreferences().then((loaded) => {
+      setPreferences(loaded);
+      setReady(true);
+    });
     Promise.all([readKey("claude"), readKey("elevenlabs")]).then(([claude, elevenlabs]) =>
       setHasKey({ claude: Boolean(claude), elevenlabs: Boolean(elevenlabs) }),
     );
@@ -32,6 +38,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const settings: Settings = {
     preferences,
+    ready,
     update: (changes) => {
       const next = { ...preferences, ...changes };
       setPreferences(next);

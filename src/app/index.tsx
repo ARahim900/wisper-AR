@@ -2,8 +2,8 @@
 // speak, then copy or share the polished text.
 
 import * as Clipboard from "expo-clipboard";
-import { Link, Stack } from "expo-router";
-import { useEffect, useState } from "react";
+import { Link, Stack, router, useLocalSearchParams } from "expo-router";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -49,9 +49,12 @@ function modeNote(mode: "accurate" | "private", hasElevenKey: boolean): string {
 
 export default function DictateScreen() {
   const insets = useSafeAreaInsets();
-  const { preferences, update, hasKey } = useSettings();
+  const { preferences, ready, update, hasKey } = useSettings();
   const { state, start, stop, repolish, clear } = useDictation();
   const [copied, setCopied] = useState(false);
+  const [autoCopied, setAutoCopied] = useState(false);
+  const lastAutoCopy = useRef("");
+  const { start: startParam } = useLocalSearchParams<{ start?: string }>();
   const elapsed = useElapsed(state.phase === "listening" ? state.listeningSince : null);
 
   const busy = state.phase === "transcribing" || state.phase === "polishing";
@@ -62,6 +65,32 @@ export default function DictateScreen() {
     update({ style });
     if (state.phase === "done" && hasKey.claude) repolish(style);
   }
+
+  // Opened through wisperar://dictate: start listening straight away, once
+  // the saved choices (mode, style) are loaded.
+  const canStart = state.phase === "idle" || state.phase === "done";
+  useEffect(() => {
+    if (!startParam || !ready || !canStart) return;
+    router.setParams({ start: undefined });
+    // Started on the next tick, and deliberately not cancelled when the
+    // cleared link re-runs this effect.
+    setTimeout(() => void start(), 0);
+  }, [startParam, ready, canStart, start]);
+
+  // Copy the finished text automatically, so you can switch back to
+  // WhatsApp (or any app) and paste.
+  useEffect(() => {
+    if (!preferences.autoCopy || state.phase !== "done" || !result || lastAutoCopy.current === result) return;
+    lastAutoCopy.current = result;
+    let live = true;
+    Clipboard.setStringAsync(result).then(() => {
+      if (live) setAutoCopied(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, [preferences.autoCopy, state.phase, result]);
+  if (autoCopied && state.phase !== "done") setAutoCopied(false);
 
   async function copy() {
     await Clipboard.setStringAsync(result);
@@ -103,6 +132,10 @@ export default function DictateScreen() {
         ) : null}
 
         <MainCard state={state} elapsed={elapsed} />
+
+        {autoCopied && state.phase === "done" ? (
+          <Text style={type.caption}>Copied. Tap ◀ at the top left to go back to your app, then paste.</Text>
+        ) : null}
 
         {state.phase === "done" && result ? (
           <View style={styles.actions}>
